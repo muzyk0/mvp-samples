@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-30T17:41:00.990Z",
+  "generatedAt": "2026-12-07T17:47:36.442Z",
   "runs": {
-    "total": 38,
+    "total": 39,
     "byLane": {
-      "continuous": 38
+      "continuous": 39
     },
     "byLaneEnvironment": {
-      "continuous::github-hosted-linux-x64": 38
+      "continuous::github-hosted-linux-x64": 39
     }
   },
   "latestRuns": {
     "continuous": {
-      "github-hosted-linux-x64": "runs/continuous/github-hosted-linux-x64/2026/11/2026-11-30T17-40-57-291Z-571c1c4.json"
+      "github-hosted-linux-x64": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json"
     }
   },
   "runSummaries": {
@@ -4460,6 +4460,123 @@
           "columnCount": 7
         }
       }
+    },
+    "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json": {
+      "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+      "lane": "continuous",
+      "environment": "github-hosted-linux-x64",
+      "collectedAt": "2026-12-07T17:47:32.649Z",
+      "git": {
+        "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+        "shortSha": "571c1c4",
+        "branch": "master",
+        "isDirty": true
+      },
+      "profile": {
+        "id": "continuous-default",
+        "label": "Continuous default benchmark",
+        "path": "/home/runner/work/mvp-samples/mvp-samples/benchmarks/profiles/continuous-default.json",
+        "environmentLabel": "github-hosted-linux-x64",
+        "description": "Pinned benchmark profile for automated continuous collection on shared GitHub-hosted runners.",
+        "expectations": [
+          "Build the Nest application before running the collector.",
+          "Keep the benchmark request on POST /export/benchmark for fair dataset reuse across implementations.",
+          "Prefer a clean git worktree for publishable runs."
+        ]
+      },
+      "scenario": {
+        "id": "default-benchmark",
+        "label": "POST /export/benchmark default comparison",
+        "sampleCount": 3,
+        "warmupCount": 1,
+        "request": {
+          "limit": 2000,
+          "seed": 12345,
+          "columns": [
+            "ID",
+            "Имя",
+            "Отдел",
+            "Должность",
+            "Зарплата (итоговая)",
+            "Дата приема на работу",
+            "Активен"
+          ],
+          "fileName": "benchmark.xlsx",
+          "sheetName": "Data",
+          "includeHeaders": true,
+          "includeMemory": true
+        }
+      },
+      "runner": {
+        "environmentLabel": "github-hosted-linux-x64",
+        "hostname": "redacted",
+        "platform": "linux",
+        "arch": "x64",
+        "cpuCount": 4,
+        "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "totalMemoryBytes": 16759275520
+      },
+      "toolchain": {
+        "nodeVersion": "v22.14.0",
+        "npmVersion": "10.9.2",
+        "bunVersion": "1.3.10",
+        "goVersion": "go version go1.25.5 linux/amd64",
+        "rustVersion": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "diagnostics": {
+        "memory": {
+          "nodeHeapDeltaMeasured": true,
+          "wasmLinearMemoryIncluded": false,
+          "note": "memoryDeltaBytes reports Node heap deltas only; Go/Rust WASM linear memory is not instrumented in this benchmark."
+        }
+      },
+      "implementations": {
+        "exceljs": {
+          "id": "exceljs",
+          "label": "ExcelJS",
+          "sourceKey": "exceljs",
+          "variant": "exceljs",
+          "executionModel": "Streams rows directly to the Node writable via ExcelJS WorkbookWriter.",
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "fileName": "benchmark-exceljs-12345.xlsx",
+          "sampleCount": 3,
+          "avgDurationMs": 112.38,
+          "avgSizeBytes": 110756,
+          "avgMemoryDeltaBytes": 6389370.667,
+          "rowCount": 2000,
+          "columnCount": 7
+        },
+        "goWasm": {
+          "id": "goWasm",
+          "label": "Go/WASM",
+          "sourceKey": "goWasm",
+          "variant": "wasm",
+          "executionModel": "Accumulates workbook state inside Go/WASM and emits ZIP bytes during finalization callbacks.",
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "fileName": "benchmark-wasm-12345.xlsx",
+          "sampleCount": 3,
+          "avgDurationMs": 258.733,
+          "avgSizeBytes": 103266,
+          "avgMemoryDeltaBytes": 1076304,
+          "rowCount": 2000,
+          "columnCount": 7
+        },
+        "rustWasm": {
+          "id": "rustWasm",
+          "label": "Rust/WASM",
+          "sourceKey": "rustWasm",
+          "variant": "rust-wasm",
+          "executionModel": "Accumulates workbook state inside Rust/WASM and returns final workbook bytes to Node at finalize time.",
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "fileName": "benchmark-rust-wasm-12345.xlsx",
+          "sampleCount": 3,
+          "avgDurationMs": 85.59,
+          "avgSizeBytes": 93824.667,
+          "avgMemoryDeltaBytes": 3119421.333,
+          "rowCount": 2000,
+          "columnCount": 7
+        }
+      }
     }
   },
   "scenarios": {
@@ -4468,7 +4585,7 @@
       "environment": "github-hosted-linux-x64",
       "scenarioId": "default-benchmark",
       "scenarioLabel": "POST /export/benchmark default comparison",
-      "latestRunPath": "runs/continuous/github-hosted-linux-x64/2026/11/2026-11-30T17-40-57-291Z-571c1c4.json",
+      "latestRunPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
       "points": [
         {
           "collectedAt": "2026-03-20T13:12:47.648Z",
@@ -9257,6 +9374,132 @@
           "rowCount": 2000,
           "columnCount": 7,
           "memoryDeltaBytes": 2870312
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "exceljs",
+          "label": "ExcelJS",
+          "durationMs": 142.83,
+          "sizeBytes": 110756,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 87784
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "exceljs",
+          "label": "ExcelJS",
+          "durationMs": 97.48,
+          "sizeBytes": 110756,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 10597496
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "exceljs",
+          "label": "ExcelJS",
+          "durationMs": 96.83,
+          "sizeBytes": 110756,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 8482832
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "goWasm",
+          "label": "Go/WASM",
+          "durationMs": 298.2,
+          "sizeBytes": 103266,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 0
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "goWasm",
+          "label": "Go/WASM",
+          "durationMs": 234.06,
+          "sizeBytes": 103266,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 3228912
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "goWasm",
+          "label": "Go/WASM",
+          "durationMs": 243.94,
+          "sizeBytes": 103266,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 0
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "rustWasm",
+          "label": "Rust/WASM",
+          "durationMs": 88.72,
+          "sizeBytes": 93825,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 2919568
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "rustWasm",
+          "label": "Rust/WASM",
+          "durationMs": 84.98,
+          "sizeBytes": 93825,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 3575176
+        },
+        {
+          "collectedAt": "2026-12-07T17:47:32.649Z",
+          "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+          "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+          "shortSha": "571c1c4",
+          "profileId": "continuous-default",
+          "implementationId": "rustWasm",
+          "label": "Rust/WASM",
+          "durationMs": 83.07,
+          "sizeBytes": 93824,
+          "rowCount": 2000,
+          "columnCount": 7,
+          "memoryDeltaBytes": 2863520
         }
       ]
     }

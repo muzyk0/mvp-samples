@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T17:41:00.990Z",
+  "generatedAt": "2026-12-07T17:47:36.442Z",
   "overview": {
-    "total": 38,
+    "total": 39,
     "byLane": {
-      "continuous": 38
+      "continuous": 39
     },
     "byLaneEnvironment": {
-      "continuous::github-hosted-linux-x64": 38
+      "continuous::github-hosted-linux-x64": 39
     }
   },
   "latestViews": [
@@ -16,8 +16,8 @@
       "environment": "github-hosted-linux-x64",
       "scenarioId": "default-benchmark",
       "scenarioLabel": "POST /export/benchmark default comparison",
-      "latestRunPath": "runs/continuous/github-hosted-linux-x64/2026/11/2026-11-30T17-40-57-291Z-571c1c4.json",
-      "collectedAt": "2026-11-30T17:40:57.291Z",
+      "latestRunPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+      "collectedAt": "2026-12-07T17:47:32.649Z",
       "git": {
         "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
         "shortSha": "571c1c4",
@@ -65,8 +65,8 @@
         "platform": "linux",
         "arch": "x64",
         "cpuCount": 4,
-        "cpuModel": "AMD EPYC 7763 64-Core Processor",
-        "totalMemoryBytes": 16760320000
+        "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "totalMemoryBytes": 16759275520
       },
       "toolchain": {
         "nodeVersion": "v22.14.0",
@@ -92,9 +92,9 @@
           "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
           "fileName": "benchmark-rust-wasm-12345.xlsx",
           "sampleCount": 3,
-          "avgDurationMs": 87.547,
-          "avgSizeBytes": 93823.333,
-          "avgMemoryDeltaBytes": 3221661.333,
+          "avgDurationMs": 85.59,
+          "avgSizeBytes": 93824.667,
+          "avgMemoryDeltaBytes": 3119421.333,
           "rowCount": 2000,
           "columnCount": 7,
           "durationDeltaMsFromFastest": 0
@@ -108,12 +108,12 @@
           "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
           "fileName": "benchmark-exceljs-12345.xlsx",
           "sampleCount": 3,
-          "avgDurationMs": 104.11,
-          "avgSizeBytes": 110755.667,
-          "avgMemoryDeltaBytes": 6512333.333,
+          "avgDurationMs": 112.38,
+          "avgSizeBytes": 110756,
+          "avgMemoryDeltaBytes": 6389370.667,
           "rowCount": 2000,
           "columnCount": 7,
-          "durationDeltaMsFromFastest": 16.563
+          "durationDeltaMsFromFastest": 26.79
         },
         {
           "id": "goWasm",
@@ -124,12 +124,12 @@
           "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
           "fileName": "benchmark-wasm-12345.xlsx",
           "sampleCount": 3,
-          "avgDurationMs": 253.78,
+          "avgDurationMs": 258.733,
           "avgSizeBytes": 103266,
-          "avgMemoryDeltaBytes": 1065661.333,
+          "avgMemoryDeltaBytes": 1076304,
           "rowCount": 2000,
           "columnCount": 7,
-          "durationDeltaMsFromFastest": 166.233
+          "durationDeltaMsFromFastest": 173.143
         }
       ]
     }
@@ -141,7 +141,7 @@
       "environment": "github-hosted-linux-x64",
       "scenarioId": "default-benchmark",
       "scenarioLabel": "POST /export/benchmark default comparison",
-      "latestRunPath": "runs/continuous/github-hosted-linux-x64/2026/11/2026-11-30T17-40-57-291Z-571c1c4.json",
+      "latestRunPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
       "implementations": [
         {
           "id": "exceljs",
@@ -488,6 +488,15 @@
               "durationMs": 104.11,
               "sizeBytes": 110755.667,
               "memoryDeltaBytes": 6512333.333
+            },
+            {
+              "collectedAt": "2026-12-07T17:47:32.649Z",
+              "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+              "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+              "shortSha": "571c1c4",
+              "durationMs": 112.38,
+              "sizeBytes": 110756,
+              "memoryDeltaBytes": 6389370.667
             }
           ]
         },
@@ -836,6 +845,15 @@
               "durationMs": 253.78,
               "sizeBytes": 103266,
               "memoryDeltaBytes": 1065661.333
+            },
+            {
+              "collectedAt": "2026-12-07T17:47:32.649Z",
+              "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+              "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+              "shortSha": "571c1c4",
+              "durationMs": 258.733,
+              "sizeBytes": 103266,
+              "memoryDeltaBytes": 1076304
             }
           ]
         },
@@ -1184,6 +1202,15 @@
               "durationMs": 87.547,
               "sizeBytes": 93823.333,
               "memoryDeltaBytes": 3221661.333
+            },
+            {
+              "collectedAt": "2026-12-07T17:47:32.649Z",
+              "runPath": "runs/continuous/github-hosted-linux-x64/2026/12/2026-12-07T17-47-32-649Z-571c1c4.json",
+              "commitSha": "571c1c427affc3d4fb03d56f0c9280d7fa98b304",
+              "shortSha": "571c1c4",
+              "durationMs": 85.59,
+              "sizeBytes": 93824.667,
+              "memoryDeltaBytes": 3119421.333
             }
           ]
         }
